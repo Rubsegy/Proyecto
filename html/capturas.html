@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="{{ url_for('static', filename='js/update_gallery.js') }}" defer></script>
+
     <title>Document</title>
 </head>
  <body class="bg-panel text-gray-200 min-h-screen flex">
@@ -79,7 +81,13 @@
 
     <!-- Main content -->
     <main class="flex-1 p-6">
-      <div class="bg-gray-700 rounded-lg p-3 shadow-md transition hover:scale-105 hover:shadow-indigo-500/40">
+      <section class="w-full bg-gray-800 p-6 rounded-2xl shadow-lg">
+      <h2 class="text-2xl font-semibold text-indigo-400 mb-4 text-center">📸 Capturas guardadas</h2>
+
+      <div id="galeria" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center">
+        {% if fotos %}
+          {% for foto in fotos %}
+            <div class="bg-gray-700 rounded-lg p-3 shadow-md transition hover:scale-105 hover:shadow-indigo-500/40">
               <img src="{{ url_for('capturas', filename=foto) }}"
                    alt="{{ foto }}" class="rounded-lg border border-gray-600">
               <p class="text-sm text-center mt-2 text-gray-300">{{ foto }}</p>
@@ -89,6 +97,7 @@
           <p class="col-span-full text-center text-gray-400">No hay capturas todavía.</p>
         {% endif %}
       </div>
+    </section>
     </main>
 
   </body>
